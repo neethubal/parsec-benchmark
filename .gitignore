@@ -3,3 +3,7 @@
 */*/*/inst
 */*/*/obj
 log
+
+# built outputs at any depth (e.g. ext/splash2/**/{inst,obj})
+**/inst/
+**/obj/

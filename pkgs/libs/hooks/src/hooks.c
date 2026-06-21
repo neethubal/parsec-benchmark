@@ -42,6 +42,10 @@
 #include "include/hooks.h"
 #include "config.h"
 
+#ifdef ENABLE_ZSIM_HOOKS
+#include "include/zsim_hooks.h"
+#endif
+
 #include <stdio.h>
 #include <assert.h>
 
@@ -195,6 +199,10 @@ void __parsec_roi_begin() {
   #if ENABLE_PTLSIM_TRIGGER
   ptlcall_switch_to_sim();
   #endif //ENABLE_PTLSIM_TRIGGER
+
+#ifdef ENABLE_ZSIM_HOOKS
+  zsim_roi_begin();
+#endif
 }
 
 
@@ -214,6 +222,10 @@ void __parsec_roi_end() {
   #if ENABLE_PTLSIM_TRIGGER
   ptlcall_switch_to_native();
   #endif //ENABLE_PTLSIM_TRIGGER
+
+#ifdef ENABLE_ZSIM_HOOKS
+  zsim_roi_end();
+#endif
 
   #if ENABLE_TIMING
   struct timeval t;
