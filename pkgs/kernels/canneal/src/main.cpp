@@ -138,4 +138,6 @@ void* entry_pt(void* data)
 {
 	annealer_thread* ptr = static_cast<annealer_thread*>(data);
 	ptr->Run();
+	return NULL; /* FIX 2026-12-28: falling off a non-void fn is UB; gcc13 -O1+ emits no ret ->
+	                threads fell through into main() (observed re-entry + SEGV on every input) */
 }

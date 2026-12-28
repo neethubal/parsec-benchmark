@@ -97,7 +97,15 @@
 #include <cassert>
 
 #ifdef ENABLE_THREADS
-#include "atomic/atomic.h"
+// MODERN-GCC FIX (2026-12-28): the FreeBSD-era inline-asm atomics in atomic/ miscompile under
+// gcc 13 at any -O level >0 (SEGV in the annealing loop on every input). Replace the only two
+// primitives AtomicPtr uses with GCC __atomic builtins — same acquire / acq-rel semantics.
+static inline unsigned long atomic_load_acq_ptr(volatile unsigned long *p) {
+  return __atomic_load_n(p, __ATOMIC_ACQUIRE);
+}
+static inline int atomic_cmpset_ptr(volatile unsigned long *dst, unsigned long expect, unsigned long src) {
+  return __atomic_compare_exchange_n(dst, &expect, src, 0, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE);
+}
 #endif
 
 
